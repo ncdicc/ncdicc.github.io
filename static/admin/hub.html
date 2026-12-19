@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>NCDICC অ্যাডমিন হাব</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:#060d24;color:#eef2ff;margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;padding:1.2rem}
+.w{max-width:960px;margin:0 auto}h1{font:800 1.7rem 'Noto Serif Bengali',serif;color:#f3c25b;margin:.3rem 0}
+.sub{color:#9fb0e0;margin:0 0 1.2rem}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem}
+.c{display:block;background:#0d1a44;border:1px solid #243572;border-radius:16px;padding:1rem;color:#fff;text-decoration:none;transition:.2s}
+.c:hover{transform:translateY(-3px);border-color:#e3a92e;background:#122258}
+.c b{display:block;font-size:1.05rem}.c span{color:#aebbe8;font-size:.88rem}.e{font-size:1.7rem}
+h2{font-size:1.05rem;color:#c9d5ff;margin:1.6rem 0 .6rem}
+ol{line-height:1.9;color:#dbe4ff}.v{color:#8da0d8;font-size:.85rem;margin-top:2rem}
+</style></head><body><div class="w">
+<h1>🏠 NCDICC অ্যাডমিন হাব</h1><p class="sub">যা করতে চান, সরাসরি সেখানে চলে যান।</p>
+<h2>নতুন কিছু যোগ করুন</h2>
+<div class="g">
+<a class="c" href="/admin/#/collections/posts/new"><div class="e">✍</div><b>নতুন লেখা</b><span>ব্লগ পোস্ট</span></a>
+<a class="c" href="/admin/#/collections/activities/new"><div class="e">📸</div><b>নতুন কার্যক্রম</b><span>ছবিসহ ইভেন্ট</span></a>
+<a class="c" href="/admin/#/collections/quiz/new"><div class="e">🧠</div><b>কুইজ প্রশ্ন</b><span>ইসলামিক জ্ঞান</span></a>
+<a class="c" href="/admin/#/collections/panel/new"><div class="e">👥</div><b>কমিটির সদস্য</b><span>ছবি ও পদবি</span></a>
+<a class="c" href="/admin/#/collections/notices/new"><div class="e">📢</div><b>নোটিশ / সংবাদ</b><span>হাইলাইট, পপআপ, টিকার</span></a>
+<a class="c" href="/admin/#/collections/events/new"><div class="e">🗓</div><b>আসন্ন কর্মসূচি</b><span>ক্যালেন্ডার পেজে দেখাবে</span></a>
+<a class="c" href="/admin/#/collections/duas/new"><div class="e">🤲</div><b>দোয়া যোগ</b><span>দোয়া সংকলন</span></a>
+<a class="c" href="/admin/#/collections/ayahs/new"><div class="e">📖</div><b>আজকের আয়াত</b><span>হোমপেজে ঘুরে ঘুরে আসে</span></a>
+<a class="c" href="/admin/#/collections/mentors"><div class="e">🎓</div><b>ক্লাব মডারেটর</b><span>শিক্ষকের তথ্য</span></a>
+</div>
+<h2>টুলস</h2>
+<div class="g">
+<a class="c" href="/admin/card/"><div class="e">🎨</div><b>ফটোকার্ড মেকার</b><span>ফেসবুক পোস্টের কার্ড</span></a>
+<a class="c" href="/admin/#/collections/settings"><div class="e">⚙</div><b>সাইট সেটিংস</b><span>লিংক, নামাজ, ফিচার চালু/বন্ধ, ফুটার</span></a>
+<a class="c" href="/" target="_blank"><div class="e">🌐</div><b>সাইট দেখুন</b><span>নতুন ট্যাবে</span></a>
+<a class="c" href="/admin/"><div class="e">📋</div><b>সব কনটেন্ট</b><span>অ্যাডমিন প্যানেল</span></a>
+</div>
+<h2>সেভ করার পর কী হয়?</h2>
+<ol><li>অ্যাডমিনে <b>Publish → Publish now</b> চাপুন।</li><li>১–২ মিনিটে সাইট নিজে আপডেট হয় (Netlify বিল্ড করে)।</li><li>না দেখালে Ctrl+Shift+R দিয়ে রিফ্রেশ করুন।</li></ol>
+<p class="v">সাইট ভার্সন: <span id="v">…</span></p>
+</div><script>fetch('/version.txt').then(r=>r.text()).then(t=>document.getElementById('v').textContent='v'+t.trim()).catch(()=>{})</script></body></html>

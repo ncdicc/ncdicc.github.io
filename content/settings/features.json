@@ -1,0 +1,14 @@
+{
+  "show_hijri_card": true,
+  "show_prayer": true,
+  "show_ayah": true,
+  "show_write": true,
+  "show_quiz": true,
+  "show_calendar": true,
+  "show_dua": true,
+  "show_gallery": true,
+  "show_newsletter": true,
+  "footer_sketch": true,
+  "developer_name": "Saimun Islam",
+  "developer_link": "https://www.linkedin.com/search/results/all/?keywords=Saimun%20Islam"
+}

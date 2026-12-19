@@ -1,0 +1,297 @@
+# NCDICC admin panel (Decap CMS). Log in at  https://YOUR-SITE.netlify.app/admin/
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_GITHUB_USERNAME.github.io   # build নিজে repo.js থেকে বসিয়ে নেয়
+  branch: main
+
+# For testing on your own computer: run `npx decap-server` next to `npm start`, then open /admin/
+local_backend: true
+search: true
+
+locale: bn
+site_url: /
+media_folder: static/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ───────────── ব্লগ ─────────────
+  - name: posts
+    label: "✍ ব্লগ / লেখা"
+    label_singular: "লেখা"
+    folder: content/posts
+    create: true
+    extension: md
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} — {{author}}"
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - { label: "খসড়া", field: draft, pattern: true }
+    view_groups:
+      - { label: "বিভাগ", field: category }
+    fields:
+      - { label: "শিরোনাম", name: title, widget: string }
+      - { label: "প্রকাশের তারিখ", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss.000Z", date_format: "DD/MM/YYYY", time_format: "HH:mm" }
+      - { label: "লেখকের নাম", name: author, widget: string, required: false }
+      - label: "বিভাগ"
+        name: category
+        widget: select
+        options: ["ইসলামি জীবনদর্শন", "শিক্ষা ও ক্যারিয়ার", "সমাজ ও সংস্কৃতি", "ইতিহাস ও ঐতিহ্য", "ক্লাব সংবাদ", "অন্যান্য"]
+      - { label: "ট্যাগ (একটি করে লিখে Enter চাপুন)", name: tags, widget: list, required: false }
+      - { label: "কভার ছবি", name: image, widget: image, required: false }
+      - { label: "সারসংক্ষেপ (১-২ লাইন; গুগল সার্চেও দেখাবে)", name: summary, widget: text, required: false }
+      - { label: "লেখা", name: body, widget: markdown }
+      - { label: "ইংরেজি স্লাগ (ঐচ্ছিক — লিংকের জন্য, যেমন: ramadan-tips)", name: slug, widget: string, required: false, hint: "শুধু ইংরেজি ছোট হাতের অক্ষর ও হাইফেন। ফাঁকা রাখলে স্বয়ংক্রিয় হবে।" }
+      - { label: "খসড়া (প্রকাশ করবেন না)", name: draft, widget: boolean, default: false, required: false }
+
+  # ───────────── কার্যক্রম ─────────────
+  - name: activities
+    label: "📸 কার্যক্রম"
+    label_singular: "কার্যক্রম"
+    folder: content/activities
+    create: true
+    extension: md
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "কার্যক্রমের নাম", name: title, widget: string }
+      - { label: "তারিখ", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss.000Z", date_format: "DD/MM/YYYY", time_format: false }
+      - label: "ধরন"
+        name: category
+        widget: select
+        options: ["কুরআন ও হাদিস চর্চা", "ইসলামিক কুইজ", "ক্যাম্পেইন", "সেমিনার ও আলোচনা", "প্রতিযোগিতা", "সেবামূলক", "ধর্মীয় অনুষ্ঠান", "সাংস্কৃতিক", "অন্যান্য"]
+      - { label: "স্থান", name: location, widget: string, required: false }
+      - { label: "প্রধান ছবি (কভার)", name: image, widget: image, required: false }
+      - { label: "সারসংক্ষেপ", name: summary, widget: text, required: false }
+      - { label: "বিস্তারিত বিবরণ", name: body, widget: markdown, required: false }
+      - label: "ফটো গ্যালারি (আরও ছবি)"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        hint: "“Add” চেপে একটি একটি করে ছবি যোগ করুন।"
+        fields:
+          - { label: "ছবি", name: image, widget: image }
+          - { label: "ক্যাপশন (ঐচ্ছিক)", name: caption, widget: string, required: false }
+      - { label: "ইংরেজি স্লাগ (ঐচ্ছিক)", name: slug, widget: string, required: false }
+      - { label: "খসড়া", name: draft, widget: boolean, default: false, required: false }
+
+  # ───────────── কার্যনির্বাহী কমিটি ─────────────
+  - name: panel
+    label: "👥 কার্যনির্বাহী কমিটি"
+    label_singular: "সদস্য"
+    folder: content/panel
+    create: true
+    extension: md
+    slug: "{{session}}-{{rank}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{session}} · {{rank}}. {{name}} — {{designation}}"
+    sortable_fields: ["session", "rank", "name"]
+    view_filters:
+      - { label: "২০২৫-২৬", field: session, pattern: "2025-26" }
+      - { label: "২০২৬-২৭", field: session, pattern: "2026-27" }
+    fields:
+      - label: "সেশন"
+        name: session
+        widget: select
+        options: ["2025-26", "2026-27", "2027-28", "2028-29", "2029-30"]
+      - { label: "নাম", name: name, widget: string }
+      - { label: "পদবি", name: designation, widget: string, hint: "যেমন: সভাপতি, সাধারণ সম্পাদক" }
+      - { label: "ক্রম (১ = সবার আগে)", name: rank, widget: number, value_type: int, min: 1, default: 10, hint: "ছোট সংখ্যা আগে দেখাবে। প্রথম ২ জন বড় কার্ডে দেখাবে।" }
+      - { label: "ছবি", name: photo, widget: image, required: false }
+      - { label: "ব্যাচ / বিভাগ", name: batch, widget: string, required: false }
+      - { label: "ফেসবুক প্রোফাইল লিংক", name: facebook, widget: string, required: false }
+
+  # ───────────── মডারেটর / মেন্টর (শিক্ষক) ─────────────
+  - name: mentors
+    label: "🎓 ক্লাব মডারেটর (শিক্ষক)"
+    label_singular: "মডারেটর"
+    folder: content/mentors
+    create: true
+    extension: md
+    slug: "{{session}}-{{rank}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{session}} · {{role}} — {{name}}"
+    fields:
+      - label: "সেশন"
+        name: session
+        widget: select
+        options: ["2025-26", "2026-27", "2027-28", "2028-29", "2029-30"]
+      - { label: "নাম", name: name, widget: string }
+      - label: "দায়িত্ব"
+        name: role
+        widget: select
+        options: ["ক্লাব মডারেটর", "উপদেষ্টা", "মেন্টর"]
+      - { label: "পদবি ও বিভাগ", name: designation, widget: string, required: false, hint: "যেমন: সহকারী অধ্যাপক, ইসলাম শিক্ষা বিভাগ" }
+      - { label: "ক্রম (১ = সবার আগে)", name: rank, widget: number, value_type: int, min: 1, default: 1 }
+      - { label: "ছবি", name: photo, widget: image, required: false }
+
+  # ───────────── কুইজ ─────────────
+  - name: quiz
+    label: "🧠 কুইজ প্রশ্ন"
+    label_singular: "প্রশ্ন"
+    folder: content/quiz
+    create: true
+    extension: md
+    slug: "q-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{question}}"
+    fields:
+      - { label: "প্রশ্ন", name: question, widget: string }
+      - { label: "ক) অপশন", name: a, widget: string }
+      - { label: "খ) অপশন", name: b, widget: string }
+      - { label: "গ) অপশন", name: c, widget: string }
+      - { label: "ঘ) অপশন", name: d, widget: string }
+      - { label: "সঠিক উত্তর", name: answer, widget: select, options: [{label: "ক", value: a},{label: "খ", value: b},{label: "গ", value: c},{label: "ঘ", value: d}] }
+      - { label: "ব্যাখ্যা / সূত্র (উত্তরের পর দেখাবে)", name: explanation, widget: text, required: false }
+
+  # ───────────── সাইট সেটিংস ─────────────
+  - name: notices
+    label: "📢 নোটিশ ও সংবাদ"
+    label_singular: "নোটিশ"
+    folder: content/notices
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} · {{kind}}"
+    fields:
+      - { label: "শিরোনাম", name: title, widget: string }
+      - { label: "বিস্তারিত (১-২ লাইন; ঐচ্ছিক)", name: text, widget: text, required: false }
+      - label: "কোথায়, কীভাবে দেখাবে?"
+        name: kind
+        widget: select
+        default: highlight
+        options:
+          - { label: "🟡 হাইলাইটেড বক্স (সব পেজের ওপরে, বন্ধ করা যায়)", value: highlight }
+          - { label: "🪧 পপআপ (ভিজিটর প্রথমবার আসলে একবার)", value: popup }
+          - { label: "📜 চলমান লেখা (ওপরের টিকার)", value: ticker }
+      - label: "ধরন/রঙ"
+        name: tone
+        widget: select
+        default: info
+        options: [{label: "সাধারণ (সোনালি)", value: info},{label: "জরুরি (লাল)", value: urgent},{label: "সুখবর (সবুজ)", value: good}]
+      - { label: "লিংক (ঐচ্ছিক)", name: link, widget: string, required: false }
+      - { label: "লিংকের লেখা (যেমন: রেজিস্ট্রেশন করুন)", name: link_text, widget: string, required: false }
+      - { label: "শুরুর তারিখ (ঐচ্ছিক — তার আগে দেখাবে না)", name: start, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "শেষ তারিখ (ঐচ্ছিক — পরে আর দেখাবে না)", name: end, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "প্রকাশের সময়", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss.000Z", date_format: "DD/MM/YYYY", time_format: "HH:mm", required: false }
+      - { label: "খসড়া (প্রকাশ করবেন না)", name: draft, widget: boolean, default: false, required: false }
+
+  - name: events
+    label: "🗓 ক্লাবের আসন্ন কর্মসূচি"
+    label_singular: "কর্মসূচি"
+    folder: content/events
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { label: "কর্মসূচির নাম", name: title, widget: string }
+      - { label: "তারিখ", name: date, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "সময় (যেমন: বিকাল ৪টা)", name: time, widget: string, required: false }
+      - { label: "স্থান", name: place, widget: string, required: false }
+      - { label: "লিংক (ঐচ্ছিক)", name: link, widget: string, required: false }
+      - { label: "খসড়া", name: draft, widget: boolean, default: false, required: false }
+
+  - name: duas
+    label: "🤲 দোয়া সংকলন"
+    label_singular: "দোয়া"
+    folder: content/duas
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    fields:
+      - { label: "শিরোনাম (যেমন: জ্ঞান বৃদ্ধির দোয়া)", name: title, widget: string }
+      - { label: "আরবি (শুদ্ধ করে লিখুন/কপি করুন)", name: ar, widget: text }
+      - { label: "বাংলা অর্থ", name: bn, widget: text }
+      - { label: "সূত্র (যেমন: সূরা ত্বহা ২০:১১৪)", name: ref, widget: string }
+      - { label: "ক্রম (১ = সবার আগে)", name: rank, widget: number, value_type: int, default: 50, required: false }
+
+  - name: ayahs
+    label: "📖 আজকের আয়াত (হোমপেজ)"
+    label_singular: "আয়াত"
+    folder: content/ayahs
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{ref}}"
+    fields:
+      - { label: "আরবি", name: ar, widget: text }
+      - { label: "বাংলা অর্থ", name: bn, widget: text }
+      - { label: "সূত্র", name: ref, widget: string }
+      - { label: "ক্রম", name: rank, widget: number, value_type: int, default: 50, required: false }
+
+  - name: settings
+    label: "⚙ সাইট সেটিংস"
+    files:
+      - label: "সাধারণ তথ্য"
+        name: site
+        file: content/settings/site.json
+        fields:
+          - { label: "হোমপেজের ভূমিকা-বাক্য", name: hero_text, widget: text }
+          - { label: "সংক্ষিপ্ত পরিচিতি (হোমপেজ ও সার্চ ইঞ্জিনে দেখাবে)", name: about_short, widget: text }
+          - { label: "বিস্তারিত পরিচিতি (“আমাদের সম্পর্কে” পেজ)", name: about_long, widget: markdown }
+          - label: "লক্ষ্য-উদ্দেশ্য (৪টি রাখাই ভালো)"
+            name: objectives
+            widget: list
+            fields:
+              - { label: "শিরোনাম", name: title, widget: string }
+              - { label: "বর্ণনা", name: text, widget: text }
+          - label: "নোটিশ বোর্ড (ওপরে চলমান লেখা — ফাঁকা রাখলে দেখাবে না)"
+            name: notices
+            widget: list
+            required: false
+            fields:
+              - { label: "নোটিশ", name: text, widget: string }
+              - { label: "লিংক (ঐচ্ছিক)", name: link, widget: string, required: false }
+          - label: "মূলমন্ত্র (Peace / Dawah / Culture)"
+            name: pillars
+            widget: list
+            fields:
+              - { label: "ইংরেজি শব্দ", name: en, widget: string }
+              - { label: "বাংলা শব্দ", name: bn, widget: string }
+              - { label: "বর্ণনা", name: text, widget: text }
+          - { label: "Google Search Console ভেরিফিকেশন কোড (ঐচ্ছিক)", name: google_verification, widget: string, required: false, hint: "Search Console যে meta tag দেয়, তার content=\"...\" এর ভেতরের কোডটি।" }
+          - { label: "নামাজ সমন্বয়: ফজর (মিনিট; + দিলে দেরি, − দিলে আগে)", name: prayer_fajr, widget: number, value_type: int, default: 0, required: false }
+          - { label: "যোহর (মিনিট)", name: prayer_dhuhr, widget: number, value_type: int, default: 0, required: false }
+          - { label: "আসর (মিনিট)", name: prayer_asr, widget: number, value_type: int, default: 0, required: false }
+          - { label: "মাগরিব (মিনিট)", name: prayer_maghrib, widget: number, value_type: int, default: 0, required: false }
+          - { label: "এশা (মিনিট)", name: prayer_isha, widget: number, value_type: int, default: 0, required: false }
+          - { label: "আসরের মাযহাব", name: asr_madhab, widget: select, options: [{label: "হানাফি (বাংলাদেশে প্রচলিত)", value: hanafi},{label: "শাফিঈ", value: shafi}], default: hanafi }
+          - { label: "হিজরি তারিখ সমন্বয় (দিন; চাঁদ দেখা অনুযায়ী -১/০/+১)", name: hijri_offset, widget: number, value_type: int, default: -1, min: -2, max: 2, required: false }
+          - { label: "Google Sheet ফর্ম লিংক (Apps Script Web App URL — ঐচ্ছিক)", name: form_script_url, widget: string, required: false, hint: "গাইড: GOOGLE-SHEET-SETUP.md। বসালে সদস্য ফর্মের উত্তর নিজে নিজে Google Sheet-এ জমা হবে ও ইমেইল আসবে।" }
+          - { label: "ঠিকানা (দুই লাইনে লিখতে পারেন)", name: address, widget: text }
+          - { label: "ইমেইল", name: email, widget: string, required: false }
+          - { label: "ফোন", name: phone, widget: string, required: false }
+          - { label: "ফেসবুক পেজ লিংক", name: facebook, widget: string, required: false }
+          - { label: "ইউটিউব লিংক", name: youtube, widget: string, required: false }
+          - { label: "ইনস্টাগ্রাম লিংক", name: instagram, widget: string, required: false }
+          - { label: "হোয়াটসঅ্যাপ গ্রুপ লিংক", name: whatsapp, widget: string, required: false }
+          - { label: "সদস্যদের WhatsApp গ্রুপ লিংক (আবেদন সফল হলে দেখাবে)", name: whatsapp_group, widget: string, required: false }
+      - label: "ফিচার চালু/বন্ধ, ফর্ম ও ফুটার"
+        name: features
+        file: content/settings/features.json
+        fields:
+          - { label: "হোমে হিজরি কার্ড দেখাবে", name: show_hijri_card, widget: boolean, default: true }
+          - { label: "হোমে নামাজের সময় দেখাবে", name: show_prayer, widget: boolean, default: true }
+          - { label: "হোমে আজকের আয়াত দেখাবে", name: show_ayah, widget: boolean, default: true }
+          - { label: "মেনুতে “লেখা পাঠান” পেজ", name: show_write, widget: boolean, default: true }
+          - { label: "মেনুতে কুইজ", name: show_quiz, widget: boolean, default: true }
+          - { label: "মেনুতে ইসলামিক ক্যালেন্ডার", name: show_calendar, widget: boolean, default: true }
+          - { label: "মেনুতে দোয়া সংকলন", name: show_dua, widget: boolean, default: true }
+          - { label: "মেনুতে গ্যালারি", name: show_gallery, widget: boolean, default: true }
+          - { label: "নিউজলেটার বক্স (ফুটার ও যোগাযোগ পেজ)", name: show_newsletter, widget: boolean, default: true }
+          - { label: "ফুটারে মসজিদের স্কেচ", name: footer_sketch, widget: boolean, default: true }
+          - { label: "সদস্য ফর্ম: ব্যানারের নিচে অতিরিক্ত বার্তা (ঐচ্ছিক)", name: join_intro, widget: string, required: false }
+          - { label: "সদস্য ফর্মের আগ্রহের তালিকা (একটি করে যোগ করুন)", name: join_interests, widget: list, required: false, field: { label: "আগ্রহ", name: name, widget: string } }
+          - { label: "লেখা পাঠান পেজের ভূমিকা", name: write_intro, widget: text, required: false }
+          - { label: "লেখার ধরনের তালিকা", name: write_categories, widget: list, required: false, field: { label: "ধরন", name: name, widget: string } }
+          - { label: "নিউজলেটার বক্সের বার্তা", name: newsletter_text, widget: text, required: false }
+          - { label: "ফুটারে “Developed by” নাম", name: developer_name, widget: string, required: false }
+          - { label: "ডেভেলপারের LinkedIn লিংক", name: developer_link, widget: string, required: false }
