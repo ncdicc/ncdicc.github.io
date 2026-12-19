@@ -1,0 +1,23 @@
+{
+  "name": "ncdicc-website",
+  "version": "1.0.0",
+  "description": "Noubahini College Dhaka Islamic Cultural Club website",
+  "scripts": {
+    "build": "node build.js",
+    "start": "npm run build && node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/noto-serif-bengali": "^5.3.1",
+    "adhan": "^4.4.6",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.1",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}
